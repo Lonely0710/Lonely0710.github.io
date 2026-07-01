@@ -43,7 +43,7 @@ h1 {
 }
 
 h2 {
-  @apply before:content-["#"] hover:bg-slate-100 font-serif font-semibold text-blue-950 mt-10 mb-5 border-b text-2xl md:text-3xl
+  @apply before:content-["#"] font-serif font-semibold text-blue-950 mt-10 mb-5 border-b text-2xl md:text-3xl
 }
 
 h2 code {
@@ -97,6 +97,17 @@ p {
   text-wrap: pretty;
 }
 
+.icon-stack-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.icon-stack-link:focus-visible {
+  outline: none;
+}
+
 .contact-pill {
   display: inline-flex;
   align-items: center;
@@ -118,6 +129,10 @@ p {
 
 .contact-pill:hover {
   filter: brightness(0.95);
+}
+
+.contact-pill:focus-within {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
 }
 
 .contact-pill-mail {
@@ -159,6 +174,22 @@ p {
   background: transparent;
 }
 
+.link-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  vertical-align: middle;
+  transition: opacity 150ms ease;
+}
+
+a:hover .link-inline-icon,
+a:focus-visible .link-inline-icon,
+.group:hover .link-inline-icon,
+.group:focus-within .link-inline-icon {
+  opacity: 1;
+}
+
 .section-header {
   display: flex;
   align-items: center;
@@ -166,6 +197,13 @@ p {
   width: 100%;
   gap: 0.55rem;
   color: rgb(71 85 105);
+}
+
+.section-header-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .section-header-title {
@@ -194,8 +232,26 @@ p {
   object-fit: contain;
 }
 
+.section-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
 .section-header-icon-tint {
   filter: brightness(0) saturate(100%) invert(53%) sepia(17%) saturate(299%) hue-rotate(176deg) brightness(114%) contrast(107%);
+}
+
+.section-header-link .section-header-action {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.section-header-link:hover .section-header-action,
+.section-header-link:focus-within .section-header-action {
+  opacity: 1;
 }
 
 @media (max-width: 420px) {
@@ -207,6 +263,10 @@ p {
     font-size: 1.1rem;
   }
 
+  .section-header-title-wrap {
+    gap: 0.2rem;
+  }
+
   .section-header-rule {
     min-width: 0.75rem;
   }
@@ -215,10 +275,102 @@ p {
     width: 1.1rem;
     height: 1.1rem;
   }
+
+  .section-header-action svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
 }
 
 .icon-unify-color {
   filter: brightness(0) saturate(100%) invert(22%) sepia(26%) saturate(604%) hue-rotate(180deg) brightness(94%) contrast(91%);
+}
+
+.nav-hover-bar {
+  position: absolute;
+  left: -0.7rem;
+  top: 50%;
+  width: 0.15rem;
+  height: 1.45rem;
+  border-radius: 9999px;
+  background: rgb(15 23 42);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 150ms ease;
+}
+
+.nav-hover-icon {
+  position: absolute;
+  left: 7.35rem;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.nav-hover-glyph {
+  color: rgb(148 163 184);
+  transition: color 150ms ease, filter 150ms ease;
+}
+
+.nav-main-icon {
+  filter: brightness(0) saturate(100%) invert(72%) sepia(13%) saturate(341%) hue-rotate(179deg) brightness(90%) contrast(89%);
+  transition: filter 150ms ease, opacity 150ms ease;
+}
+
+.nav-paper-icon {
+  filter: brightness(0) saturate(100%) invert(72%) sepia(13%) saturate(341%) hue-rotate(179deg) brightness(90%) contrast(89%);
+  transition: filter 150ms ease, opacity 150ms ease;
+}
+
+.group\/nav-link:hover .nav-hover-bar,
+.group\/nav-link:focus-within .nav-hover-bar {
+  opacity: 1;
+}
+
+.group\/nav-link:hover .nav-hover-icon,
+.group\/nav-link:focus-within .nav-hover-icon {
+  opacity: 1;
+}
+
+.group\/nav-link:hover .nav-hover-glyph,
+.group\/nav-link:focus-within .nav-hover-glyph {
+  color: rgb(71 85 105);
+}
+
+.group\/nav-link:hover .nav-main-icon,
+.group\/nav-link:focus-within .nav-main-icon {
+  filter: brightness(0) saturate(100%) invert(18%) sepia(18%) saturate(1080%) hue-rotate(180deg) brightness(96%) contrast(88%);
+}
+
+.group\/nav-link:hover .nav-paper-icon,
+.group\/nav-link:focus-within .nav-paper-icon {
+  filter: none;
+}
+
+.nav-hover-bar,
+.nav-hover-icon {
+  pointer-events: auto;
+}
+
+.group\/nav-link:hover,
+.group\/nav-link:focus-visible {
+  background: transparent;
+  outline: none;
+}
+
+.group\/school {
+  color: rgb(100 116 139);
+}
+
+.group\/school:hover,
+.group\/school:focus-visible {
+  background: transparent;
 }
 
 .not-found-page {
@@ -271,6 +423,36 @@ p {
 }
 
 @media (max-width: 520px) {
+  .nav-hover-bar {
+    left: 50%;
+    top: auto;
+    bottom: -0.2rem;
+    width: 2.15rem;
+    height: 0.15rem;
+    transform: translateX(-50%);
+  }
+
+  .nav-hover-icon {
+    position: static;
+    width: 0.75rem;
+    height: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: none;
+    transition: opacity 150ms ease, width 150ms ease, transform 150ms ease;
+  }
+
+  .nav-hover-icon svg {
+    flex: 0 0 auto;
+  }
+
+  .group\/nav-link:hover .nav-hover-icon,
+  .group\/nav-link:focus-within .nav-hover-icon {
+    width: 0.75rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
   .not-found-panel {
     grid-template-columns: 1fr;
     justify-items: center;

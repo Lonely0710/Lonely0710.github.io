@@ -1,10 +1,12 @@
 import Image from 'next/image'
 
-// export default function SectionHeader({ title, icon, preserveIconColor = false, showRule = false, showIcon = false, href }) {
-export default function SectionHeader({ title, icon, preserveIconColor = false, showRule = false, showIcon = true, href }) {
+export default function SectionHeader({ title, icon, preserveIconColor = false, showRule = false, showIcon = true, href, action = null }) {
     const content = (
         <span className="section-header">
-            <span className="section-header-title">{title}</span>
+            <span className="section-header-title-wrap">
+                <span className="section-header-title">{title}</span>
+            </span>
+            {action ? <span className="section-header-action">{action}</span> : null}
             {showRule ? <span className="section-header-rule" aria-hidden="true" /> : null}
             {showIcon && icon ? (
                 <Image

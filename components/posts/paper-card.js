@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { LinkIcon } from '../ui/link'
 
 function AuthorLine({ author }) {
     const authors = author.split(', ')
@@ -46,13 +47,18 @@ export default function PaperCard ({post, show_abstract=false, show_doi=false, d
     const post_link = (post.page) ? (post.page) : (post.doi)
 
     return (
-        <Link href={post_link} className="block">
+        <Link href={post_link} className="block no-underline">
             <div className={divclass}>
                 <div className="mb-3 flex w-full justify-center md:mb-0 md:block md:w-auto md:basis-1/5">
                 <Image src={coverpath} height={imgsize} width={imgsize} className="h-28 w-44 object-contain md:h-auto md:w-auto md:mx-auto" alt=""/>
                 </div>
                 <div className="w-full md:ml-3 md:basis-4/5">
-                    <div className={titleclass}>{post.title}</div>
+                    <div className={`${titleclass} inline-flex items-center gap-1.5`}>
+                        <span>{post.title}</span>
+                        <span className="link-inline-icon" aria-hidden="true">
+                            <LinkIcon className="text-slate-500" size={16} />
+                        </span>
+                    </div>
                     <div className={dateclass}><AuthorLine author={post.author} /></div>
                     <div className={`${dateclass} flex flex-wrap items-center justify-between gap-x-3 gap-y-1`}>
                         <span>{post.date}</span>

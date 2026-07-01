@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRef } from 'react'
 import ProfileBlock from './profile-block'
 import IconStack from '../ui/icon-stack'
+import { LinkIcon } from '../ui/link'
+import { ChevronRight } from '../ui/chevron-right'
 import { actionIcon, navIcon, socialIcon } from '../ui/icon-paths'
 
 const socialLinks = [
@@ -19,10 +22,10 @@ const socialLinks = [
 ]
 
 const navItems = [
-    { title: 'Home', url: '/', image: navIcon('home.svg'), iconClass: 'h-4 w-4 md:h-[18px] md:w-[18px]' },
-    { title: 'Papers', url: '/paper', image: navIcon('paper.svg'), iconClass: 'h-[18px] w-[18px] md:h-5 md:w-5' },
-    { title: 'Projects', url: '/project', image: navIcon('project.svg'), iconClass: 'h-[18px] w-[18px] md:h-5 md:w-5' },
-    { title: 'Blogs', url: 'https://blog.ylonely.cn', image: navIcon('blog.svg'), iconClass: 'h-4 w-4 md:h-[18px] md:w-[18px]', hoverIcon: navIcon('arrow-right.svg') },
+    { title: 'HOME', mobileTitle: 'HOME', url: '/', image: navIcon('home.svg'), iconClass: 'h-4 w-4 md:h-[18px] md:w-[18px]' },
+    { title: 'PAPER', mobileTitle: 'PAPER', url: '/paper', image: navIcon('paper.svg'), iconClass: 'h-[19px] w-[19px] md:h-[19px] md:w-[19px]' },
+    { title: 'PROJ', mobileTitle: 'PROJ', url: '/project', image: navIcon('project.svg'), iconClass: 'h-[19px] w-[19px] md:h-[19px] md:w-[19px]' },
+    { title: 'BLOG', mobileTitle: 'BLOG', url: 'https://blog.ylonely.cn', image: navIcon('blog.svg'), iconClass: 'h-4 w-4 md:h-[18px] md:w-[18px]' },
 ]
 
 function SocialLinks() {
@@ -38,27 +41,55 @@ function SocialLinks() {
 
 function SidebarNav() {
     return (
-        <div className="mx-auto mb-5 grid w-full max-w-md grid-cols-4 gap-1 px-2 pt-4 sm:gap-2 md:mb-0 md:block md:w-[150px] md:px-0 md:translate-x-5 md:pt-0">
-            {navItems.map(({ title, url, image, iconClass, hoverIcon }) => (
-                <div className="min-w-0 md:my-5 md:w-[150px]" key={title + url}>
-                    <Link className="group/nav-link flex h-9 min-w-0 items-center justify-center gap-1 rounded-md px-0.5 py-1 font-serif text-slate-500 hover:bg-slate-50 hover:text-slate-700 md:h-auto md:justify-start md:gap-2 md:p-0 md:text-slate-500 md:hover:bg-transparent md:hover:text-slate-700" href={url}>
-                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
-                            <Image src={image} height={20} width={20} className={`${iconClass} object-contain`} alt="" />
-                        </span>
-                        <span className="min-w-0 whitespace-nowrap text-sm font-medium leading-none md:text-base md:leading-normal">{title}</span>
-                        {hoverIcon ? (
-                            <span
-                                className="hidden h-3.5 w-3.5 shrink-0 bg-slate-500 opacity-0 transition-opacity duration-150 group-hover/nav-link:opacity-100 group-focus-visible/nav-link:opacity-100 md:inline-block"
-                                style={{
-                                    WebkitMask: `url(${hoverIcon}) center / contain no-repeat`,
-                                    mask: `url(${hoverIcon}) center / contain no-repeat`,
-                                }}
-                                aria-hidden="true"
-                            />
-                        ) : null}
-                    </Link>
-                </div>
+        <div className="mx-auto mb-5 grid w-full max-w-md grid-cols-4 gap-1 px-3 pt-4 sm:gap-2 md:mb-0 md:block md:w-[170px] md:px-0 md:translate-x-5 md:pt-0">
+            {navItems.map((item) => (
+                <SidebarNavItem {...item} key={item.title + item.url} />
             ))}
+        </div>
+    )
+}
+
+function SidebarNavItem({ title, mobileTitle, url, image, iconClass }) {
+    const iconRef = useRef(null)
+    const Icon = title === 'BLOG' ? LinkIcon : ChevronRight
+    const mainIconClass = title === 'PAPER' ? 'nav-paper-icon' : 'icon-unify-color nav-main-icon'
+    const paperIconClass = title === 'PAPER' ? 'icon-unify-color' : ''
+    const displayTitle = mobileTitle ?? title
+    const titleChars = displayTitle.split('')
+
+    return (
+        <div className="min-w-0 md:my-5 md:w-[170px]">
+            <Link
+                className="group/nav-link profile-name relative flex h-9 min-w-0 items-center gap-2 px-0.5 py-1 pl-2 text-slate-400 no-underline transition-colors hover:text-slate-700 focus-visible:text-slate-700 md:h-auto md:gap-2 md:px-0 md:py-0 md:text-slate-400 md:font-semibold"
+                href={url}
+                onMouseEnter={() => iconRef.current?.startAnimation?.()}
+                onMouseLeave={() => iconRef.current?.stopAnimation?.()}
+                onFocus={() => iconRef.current?.startAnimation?.()}
+                onBlur={() => iconRef.current?.stopAnimation?.()}
+            >
+                <span className="nav-hover-bar" aria-hidden="true" />
+                <span className="grid min-w-0 grid-cols-[1rem_minmax(0,5ch)_0.75rem] items-center gap-x-0.5 md:grid-cols-[1.25rem_minmax(0,5ch)_1rem] md:gap-x-2">
+                    <span className={`inline-flex h-4 w-4 shrink-0 items-center justify-center md:h-[17px] md:w-[17px] ${title === 'HOME' || title === 'BLOG' ? 'h-[15px] w-[15px]' : ''} ${title === 'PAPER' || title === 'PROJ' ? 'md:h-[19px] md:w-[19px]' : ''}`}>
+                        <Image src={image} height={20} width={20} className={`${iconClass} ${paperIconClass} ${mainIconClass} object-contain`} alt="" />
+                    </span>
+                    <span
+                        className="profile-name nav-title inline-flex w-[5ch] items-center justify-between whitespace-nowrap text-xs font-semibold leading-none tracking-normal md:w-[5.2ch] md:text-base md:leading-normal"
+                        aria-label={displayTitle}
+                    >
+                        <span aria-hidden="true" className="inline-flex w-full items-center justify-between">
+                            {titleChars.map((char, index) => (
+                                <span key={`${title}-${index}`} className="inline-block">
+                                    {char}
+                                </span>
+                            ))}
+                        </span>
+                        <span className="sr-only">{displayTitle}</span>
+                    </span>
+                    <span aria-hidden="true" className="nav-hover-icon">
+                        <Icon ref={iconRef} className="nav-hover-glyph text-slate-300" size={14} />
+                    </span>
+                </span>
+            </Link>
         </div>
     )
 }

@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import { SectionHeader } from '../ui'
-import { sectionIcon } from '../ui/icon-paths'
+import SectionHeader from '../ui/section-header'
 
 const experiences = [
     {
@@ -20,7 +19,7 @@ const experiences = [
 export default function ExperienceList() {
     return (
         <div className="rounded-lg mb-6 p-6 ring-1 ring-slate-900/5 shadow-lg">
-            <SectionHeader title="* Experience" icon={sectionIcon('school.svg')} />
+            <SectionHeader title="* Experience" />
             <hr className="mt-3 mb-2"></hr>
 
             <div className="space-y-3">
@@ -35,8 +34,8 @@ export default function ExperienceList() {
                                 className="rounded-full object-contain"
                             />
                         </div>
-                        <div className="leading-snug">
-                            <div className="text-sm md:text-base font-medium mb-1 text-slate-800">{item.school}</div>
+                        <div className="min-w-0 leading-snug">
+                            <div className="mb-1 font-serif text-sm font-semibold text-slate-500">{item.school}</div>
                             <div className="text-xs text-slate-700">{item.period}</div>
                             <div className="text-xs italic text-slate-700">{item.degree}</div>
                         </div>

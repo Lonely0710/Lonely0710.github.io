@@ -25,7 +25,7 @@ export function getSortedPostsData(relativePath) {
         const file_content = fs.readFileSync(full_path, 'utf8')
         const matterResult = matter(file_content)
         const trim = (matterResult.content.length > 1000) ? (matterResult.content.substring(0, 1000) + '...') : (matterResult.content)
-        const coverpath = get_cover(relativePath, id)
+        const coverpath = get_cover(relativePath, matterResult.data.cover || id)
 
         return {
             id,
@@ -92,7 +92,7 @@ export async function getPostData(id, relativePath) {
         .process(matterResult.content)
 
     const content = String(file)
-    const coverpath = get_cover(relativePath, id)
+    const coverpath = get_cover(relativePath, matterResult.data.cover || id)
 
     return {
         id,
@@ -103,16 +103,6 @@ export async function getPostData(id, relativePath) {
 }
 
 function get_cover(relativePath, id) {
-    let coverpath = ''
-    let photo_base_path = ''
     const cover_folder = relativePath.replace('contents/', 'public/cover/')
-
-    for (const format of ['.png', '.jpg', '.jpeg', '.gif']) {
-        if (fs.existsSync(path.join(process.cwd(), cover_folder, `${id}${format}`))) {
-            photo_base_path = cover_folder.replace('public/', '/')
-            coverpath = `${photo_base_path}/${id}${format}`
-            break
-        }
-    }
-    return coverpath
+    return `${cover_folder.replace('public/', '/')}/${id}.png`
 }

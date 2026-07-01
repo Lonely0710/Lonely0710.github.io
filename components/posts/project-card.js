@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { navIcon, socialIcon } from '../ui/icon-paths'
+import { ChevronRight } from '../ui/chevron-right'
+import { socialIcon } from '../ui/icon-paths'
 import { projectBrandIcons, projectIconGroups, projectIconGroupsById } from './project-icons'
-
-const hoverLinkIcon = navIcon('arrow-right.svg')
 
 function TechIcon({ iconKey, compact = false }) {
     const icon = projectBrandIcons[iconKey]
@@ -34,8 +33,8 @@ function TechGroup({ label, Icon, keys, techSet, compact = false }) {
     if (visibleKeys.length === 0) return null
 
     return (
-        <div className="flex min-w-0 items-center gap-1.5">
-            <span className={`profile-name inline-flex items-center gap-1 rounded-full bg-slate-100/80 px-1.5 py-0.5 ${compact ? 'text-[0.55rem]' : 'text-[0.58rem]'} leading-none text-slate-500`}>
+        <div className={`flex min-w-0 items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50/80 ${compact ? 'px-1.5 py-0.5' : 'px-2 py-1'}`}>
+            <span className={`profile-name inline-flex items-center gap-1 ${compact ? 'text-[0.55rem]' : 'text-[0.58rem]'} leading-none text-slate-500`}>
                 <Icon className="h-2.5 w-2.5" strokeWidth={2} aria-hidden="true" />
                 {label}
             </span>
@@ -54,7 +53,7 @@ function PlatformBlock({ group, techSet }) {
 
     return (
         <div className="mt-2 flex max-w-full flex-col items-center gap-1 overflow-hidden">
-            <span className="profile-name inline-flex items-center gap-1 rounded-full bg-slate-100/80 px-1.5 py-0.5 text-[0.55rem] leading-none text-slate-500">
+            <span className="profile-name inline-flex items-center gap-1 rounded-full border border-slate-200/70 bg-slate-50/80 px-1.5 py-0.5 text-[0.55rem] leading-none text-slate-500">
                 <group.Icon className="h-2.5 w-2.5" strokeWidth={2} aria-hidden="true" />
                 {group.label}
             </span>
@@ -68,7 +67,7 @@ function PlatformBlock({ group, techSet }) {
 }
 
 export default function ProjectCard ({post, show_abstract=false, divclass="flex flex-col md:flex-row items-center", titleclass="font-serif font-semibold italic text-sm mb-1 text-slate-500", abstract_class="text-xs md:text-sm text-slate-700 line-clamp-5", dateclass="text-xs text-slate-700", imgsize=120}) {
-    const coverpath = '/cover/project/' + post.id + '.png'
+    const coverpath = post.coverpath
     const post_link = post.link?.github
     const tech = post.tech || []
     const techSet = new Set(tech)
@@ -76,22 +75,13 @@ export default function ProjectCard ({post, show_abstract=false, divclass="flex 
     const platformGroup = projectIconGroupsById.platforms
     const stackGroup = projectIconGroupsById.stack
     const githubLink = post_link ? (
-        <Link href={post_link} className="group/github inline-flex items-center gap-1" aria-label={`${post.title} GitHub repository`}>
-            <Image
-                src={socialIcon('github.svg')}
-                height={16}
-                width={16}
-                className="h-4 w-4 object-contain"
-                alt=""
-            />
-            <span
-                className="h-3.5 w-3.5 bg-slate-500 opacity-0 transition-opacity duration-150 group-hover/github:opacity-100 group-focus-visible/github:opacity-100"
-                style={{
-                    WebkitMask: `url(${hoverLinkIcon}) center / contain no-repeat`,
-                    mask: `url(${hoverLinkIcon}) center / contain no-repeat`,
-                }}
-                aria-hidden="true"
-            />
+        <Link
+            href={post_link}
+            aria-label={`${post.title} GitHub repository`}
+            className="group/github relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-transparent no-underline transition-colors duration-150 hover:bg-slate-100"
+        >
+            <Image src={socialIcon('github.svg')} height={16} width={16} className="h-4 w-4 object-contain" alt="" />
+            <ChevronRight className="absolute -right-3 top-1/2 -translate-y-1/2 text-slate-500 opacity-0 transition-opacity duration-150 group-hover/github:opacity-100" size={14} />
         </Link>
     ) : null
 
@@ -99,22 +89,16 @@ export default function ProjectCard ({post, show_abstract=false, divclass="flex 
         <div className="min-w-0">
             <div className="flex min-w-0 items-start lg:hidden">
                 <div className="mr-3 flex w-[88px] shrink-0 flex-col items-center sm:w-[96px]">
-                    <Link href={post_link} className="block">
-                        <Image src={coverpath} height={imgsize} width={imgsize} className="h-16 w-16 object-contain sm:h-20 sm:w-20" alt=""/>
-                    </Link>
+                    <Image src={coverpath} height={imgsize} width={imgsize} className="h-16 w-16 object-contain sm:h-20 sm:w-20" alt=""/>
                     {platformGroup ? <PlatformBlock group={platformGroup} techSet={techSet} /> : null}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <Link href={post_link}>
-                        <div className={`${titleclass} break-words`}>{post.title}</div>
-                    </Link>
-                    <div className={`${dateclass} inline-flex items-center gap-1.5`}>
-                        <span>{post.date}</span>
+                    <div className={`${titleclass} break-words`}>{post.title}</div>
+                    <div className={`${dateclass} flex items-center gap-2`}>
+                        <span className="shrink-0">{post.date}</span>
                         {githubLink}
                     </div>
-                    <Link href={post_link}>
-                        <div className={`${dateclass} break-words`}>{post.description}</div>
-                    </Link>
+                    <div className={`${dateclass} break-words`}>{post.description}</div>
                     <div className="mt-2 flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1.5">
                         {builtGroup ? <TechGroup {...builtGroup} techSet={techSet} compact /> : null}
                         {stackGroup ? <TechGroup {...stackGroup} techSet={techSet} compact /> : null}
@@ -124,21 +108,15 @@ export default function ProjectCard ({post, show_abstract=false, divclass="flex 
 
             <div className="hidden lg:block">
                 <div className={divclass}>
-                    <Link href={post_link}>
-                        <Image src={coverpath} height={imgsize} width={imgsize} className="mx-auto basis-1/5" alt=""/>
-                    </Link>
-                    <div className="md:ml-2 basis-4/5">
-                        <Link href={post_link}>
-                            <div className={titleclass}>{post.title}</div>
-                        </Link>
-                        <div className={`${dateclass} inline-flex items-center gap-1.5`}>
+                    <Image src={coverpath} height={imgsize} width={imgsize} className="h-[84px] w-[84px] shrink-0 object-contain xl:h-20 xl:w-20" alt=""/>
+                    <div className="min-w-0 flex-1 md:ml-3">
+                        <div className={titleclass}>{post.title}</div>
+                        <div className={`${dateclass} flex items-center gap-2`}>
                             <span>{post.date}</span>
                             {githubLink}
                         </div>
-                        <Link href={post_link}>
-                            <div className={dateclass}>{post.description}</div>
-                        </Link>
-                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <div className={dateclass}>{post.description}</div>
+                        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2">
                             {projectIconGroups.map(({ label, Icon, keys }) => {
                                 return <TechGroup label={label} Icon={Icon} keys={keys} techSet={techSet} key={label} />
                             })}

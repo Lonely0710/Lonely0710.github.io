@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useCallback } from 'react'
 import { socialIcon } from './icon-paths'
 
 const EMAIL_STYLES = [
@@ -40,24 +41,31 @@ function getContactStyle(type, value) {
 
 export default function ContactPill({ type = 'email', value, label = value }) {
     const { className, icon, href } = getContactStyle(type, value)
-    const content = (
-        <span className="contact-pill-inner">
-            <Image className="contact-pill-icon" src={icon} alt="" width={20} height={20} />
-            {label}
-        </span>
-    )
+    const handleCopy = useCallback(async () => {
+        try {
+            await navigator.clipboard.writeText(value)
+        } catch {
+            window.prompt('Copy this value:', value)
+        }
+    }, [value])
 
     if (href) {
         return (
-            <a className={`contact-pill ${className}`} href={href}>
-                {content}
+            <a className={`contact-pill ${className} group/contact relative`} href={href}>
+                <span className="contact-pill-inner">
+                    <Image className="contact-pill-icon" src={icon} alt="" width={20} height={20} />
+                    {label}
+                </span>
             </a>
         )
     }
 
     return (
-        <span className={`contact-pill ${className}`}>
-            {content}
-        </span>
+        <button type="button" className={`contact-pill ${className} group/contact relative`} onClick={handleCopy} aria-label="Copy WeChat ID">
+            <span className="contact-pill-inner">
+                <Image className="contact-pill-icon" src={icon} alt="" width={20} height={20} />
+                {label}
+            </span>
+        </button>
     )
 }

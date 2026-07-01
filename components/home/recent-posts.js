@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import PaperCard from '../posts/paper-card'
 import ProjectCard from '../posts/project-card'
-import { SectionHeader } from '../ui'
-import { navIcon, sectionIcon } from '../ui/icon-paths'
+import { LinkIcon } from '../ui/link'
+import SectionHeader from '../ui/section-header'
+import { navIcon } from '../ui/icon-paths'
 
 export default function RecentPosts({ type, posts, maxnum }) {
     let num = 0 // idx of a post
     const title = type === 'paper' ? '* Publications' : '* Projects'
-    const icon = type === 'paper' ? navIcon('paper.svg') : sectionIcon('project-card.svg')
+    const icon = type === 'paper' ? navIcon('paper.svg') : null
 
     var BlockDict = {
         "paper": PaperCard,
@@ -21,7 +22,7 @@ export default function RecentPosts({ type, posts, maxnum }) {
 
         if (num <= maxnum) {
             return (
-                <div className="hover:bg-slate-100 mt-2" key={post.id}>
+                <div className="mt-2" key={post.id}>
                     <BlockType post={post} />
                 </div>
             )
@@ -36,7 +37,7 @@ export default function RecentPosts({ type, posts, maxnum }) {
             <>
                 <hr className="mt-2 mb-2"></hr>
                 <Link href={"/" + type}>
-                    <div className="text-sm italic hover:bg-slate-100">... (read more)
+                    <div className="text-sm italic hover:underline">... (read more)
                     </div>
                 </Link>
             </>
@@ -46,7 +47,12 @@ export default function RecentPosts({ type, posts, maxnum }) {
     return (
         <div className="rounded-lg mb-6 p-6 ring-1 ring-slate-900/5 shadow-lg">
             <Link href={"/" + type} className="section-header-link">
-                <SectionHeader title={title} icon={icon} preserveIconColor={type === 'paper'} />
+                <SectionHeader
+                    title={title}
+                    icon={icon}
+                    preserveIconColor={type === 'paper'}
+                    action={<LinkIcon className="text-slate-500" size={16} />}
+                />
             </Link>
             <hr className="mt-3 mb-2"></hr>
             <div>

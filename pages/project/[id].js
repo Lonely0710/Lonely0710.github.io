@@ -21,7 +21,7 @@ export default function ProjectPage({ post }) {
             <Head>
                 <title>{post.title}</title>
                 <meta property="twitter:card" content="summary"/>
-                <meta property="twitter:site" content="@liu_qi_long"/>
+                {/* <meta property="twitter:site" content="@your_account"/> */}
                 <meta property="twitter:title" content={post.title}/>
                 <meta property="twitter:image" content={`https://me.ylonely.cn${post.coverpath}`}/>
             </Head>

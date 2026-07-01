@@ -11,7 +11,7 @@ export default function IconStack({ icon_links, size = 20, divclass = "flex mt-1
     return (
         <div className={divclass}>
             {icon_links.map(([icon, url, iconSize = size, className = ""]) => (
-                <Link className={imgclass} href={url} key={icon + url}>
+                <Link className={`icon-stack-link ${imgclass}`} href={url} key={icon + url}>
                     <Image
                         src={getIconPath(icon)}
                         height={iconSize}

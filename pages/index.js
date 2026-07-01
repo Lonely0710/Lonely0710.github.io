@@ -2,7 +2,8 @@ import Head from 'next/head'
 import Link from 'next/link'
 import SiteLayout from '../components/layout'
 import { ExperienceList, RecentPosts } from '../components/home'
-import { ContactPill } from '../components/ui'
+import ContactPill from '../components/ui/contact-pill'
+import SchoolLink from '../components/ui/school-link'
 import { getSortedPostsData } from '../utils/post-data'
 
 export default function Home({ allpaper, allproject }) {
@@ -15,16 +16,16 @@ export default function Home({ allpaper, allproject }) {
                 <h2>Hello 🦔</h2>
                 <p>Welcome to my site!</p>
                 <p>
-                    I will receive my Bachelor&apos;s degree from <Link href="https://cs.bjtu.edu.cn/">Beijing Jiaotong University</Link> and am currently a graduate student at <Link href="http://hias.ucas.ac.cn/znkxyjs/index.htm">Hangzhou Institute for Advanced Study</Link>.
+                    I will receive my Bachelor&apos;s degree from <SchoolLink href="https://cs.bjtu.edu.cn/">Beijing Jiaotong University</SchoolLink> and am currently a graduate student at <SchoolLink href="http://hias.ucas.ac.cn/znkxyjs/index.htm">Hangzhou Institute for Advanced Study</SchoolLink>.
                 </p>
                 <p className="contact-line">
                     I am thrilled with exploring new ideas 💡 and hopefully my effort can contribute to our community 🌍.
                 </p>
                 <p className="contact-chat">
                     I am always looking to learn from others and exchange ideas. If any of this resonates with you, I&apos;d appreciate a chat via{' '}
-                    <ContactPill value="lingsou43@gmail.com" label="lingsou@gmail.com" />{' '}
+                    <ContactPill value="lingsou43@gmail.com" label="lingsou@gmail.com" hoverPosition="top" />{' '}
                     or{' '}
-                    <ContactPill type="wechat" value="yll205923907" />
+                    <ContactPill type="wechat" value="yll205923907" hoverPosition="bottom" />
                     .
                 </p>
 
